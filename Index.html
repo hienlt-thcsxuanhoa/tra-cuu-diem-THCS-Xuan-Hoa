@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root{--navy:#1557A6;--gold:#F2B544;--pale:#EAF2FC;--ink:#183153;--bg:#f6f8fb;--card:#fff;--line:#d5deea;--muted:#5b6b80}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8eef7;--bg:#10151c;--card:#18202b;--line:#2c3a4d;--pale:#1d2a3b;--muted:#9fb0c6}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{background:var(--navy);color:#fff;padding:18px 16px 14px;text-align:center;border-bottom:4px solid var(--gold)}
+  header h1{margin:0;font-size:18px;letter-spacing:.3px}
+  header p{margin:4px 0 0;font-size:13px;opacity:.9}
+  main{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+  label{display:block;font-weight:bold;font-size:14px;margin:10px 0 4px}
+  input{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+  input:focus{outline:2px solid var(--navy);border-color:var(--navy)}
+  .hint{font-size:12px;color:var(--muted);margin-top:3px}
+  button{cursor:pointer;font-size:16px;font-weight:bold;border:0;border-radius:8px;padding:12px 18px}
+  .btn{background:var(--navy);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn2{background:var(--pale);color:var(--ink);border:1px solid var(--line);font-size:14px;padding:10px 14px}
+  .msg{padding:12px;border-radius:8px;margin-top:12px;font-size:14px}
+  .err{background:#fde2e1;color:#8f1d14;border:1px solid #f4b4af}
+  .info{background:#fff1cc;color:#6d4a00;border:1px solid #ecd391}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  .tbl th{background:var(--navy);color:#fff;padding:8px 6px;font-size:13px}
+  .tbl td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+  .tbl td:first-child{text-align:left;font-weight:bold}
+  .tbl tr.nx td{background:var(--pale)}
+  .low{background:#fde2e1;color:#a4160a;font-weight:bold}
+  .neg{color:#b42318}
+  .scroll{overflow-x:auto}
+  .row{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+  .row b{color:var(--muted);font-weight:bold}
+  .badge{display:block;text-align:center;font-weight:bold;font-size:17px;padding:12px;border-radius:8px;margin:12px 0}
+  .b-do{background:#fde2e1;color:#b42318}.b-vang{background:#fff1cc;color:#8a5a00}
+  .b-xanh{background:#ddf3e4;color:#1e6b3a}.b-tt{background:#e5e7eb;color:#4b5563}
+  .box{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;margin-top:10px;background:var(--card)}
+  .foot{font-size:12px;color:var(--muted);text-align:center;margin:18px 0 28px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .gytit{font-weight:bold;margin-top:10px;font-size:14px}
+  .gyul{margin:4px 0 0;padding-left:20px;font-size:14px}
+  .gyul li{margin:2px 0}
+  .hidden{display:none}
+  @media print{
+    header .sub,.noprint,.actions,.foot,#formCard{display:none!important}
+    body{background:#fff;color:#000}.card{border:0;padding:0}
+    .tbl th{background:#1557A6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .badge,.low{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="tenTruong">TRƯỜNG THCS XUÂN HÒA</h1>
+  <p class="sub">Cổng tra cứu kết quả học tập dành cho phụ huynh, học sinh – Phân hiệu TD</p>
+</header>
+<main>
+  <section class="card" id="formCard">
+    <label for="ma">Mã học sinh (Tài khoản VNeDU)</label>
+    <input id="ma" type="text" autocomplete="off" autocapitalize="characters" value="<?= maMacDinh ?>" inputmode="numeric" placeholder="10 chữ số in trên phiếu">
+    <label for="pin">Mã PIN (6 chữ số)</label>
+    <input id="pin" type="tel" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 chữ số in trên phiếu">
+    <div class="hint">Mã học sinh là tên đăng nhập VNeDU của con (10 chữ số). Mã PIN gồm 6 chữ số, in trên phiếu thông báo của nhà trường – đây KHÔNG phải mật khẩu VNeDU, xin đừng nhập mật khẩu VNeDU vào đây. Cần hỗ trợ, liên hệ giáo viên chủ nhiệm.</div>
+    <button class="btn" id="btnTra" type="button">Tra cứu</button>
+    <div id="thongBao" class="msg hidden" role="alert"></div>
+  </section>
+  <section id="ketQua" class="hidden"></section>
+  <p class="foot">Thông tin chỉ dành cho phụ huynh, học sinh. Vui lòng không chia sẻ lại.<br>Website nhà trường: thcsxuanhoa.gddt.edu.vn<br>Kết quả giữa kì mang tính chất theo dõi, thông báo sớm; không phải kết quả xếp loại chính thức cuối kì.</p>
+</main>
+<script>
+(function () {
+  var HIEN_CHI_TIET_LOI = false;  // đặt true khi cần xem chi tiết lỗi kỹ thuật lúc thử nghiệm
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function showMsg(text, cls) {
+    var m = $('thongBao'); m.textContent = text; m.className = 'msg ' + cls;
+  }
+  function hideMsg() { $('thongBao').className = 'msg hidden'; }
+
+  $('btnTra').addEventListener('click', tra);
+  ['ma', 'pin'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') tra(); });
+  });
+
+  function tra() {
+    var ma = $('ma').value, pin = $('pin').value;
+    hideMsg();
+    $('btnTra').disabled = true; $('btnTra').textContent = 'Đang tra cứu…';
+    google.script.run
+      .withSuccessHandler(function (kq) {
+        $('btnTra').disabled = false; $('btnTra').textContent = 'Tra cứu';
+        xuLy(kq);
+      })
+      .withFailureHandler(function (err) {
+        $('btnTra').disabled = false; $('btnTra').textContent = 'Tra cứu';
+        var ct = (err && err.message) ? err.message : String(err || '');
+        showMsg('Không kết nối được. Vui lòng kiểm tra mạng và thử lại.' + (HIEN_CHI_TIET_LOI && ct ? ' [Chi tiết kỹ thuật: ' + ct + ']' : ''), 'err');
+      })
+      .traCuu(ma, pin);
+  }
+
+  function xuLy(kq) {
+    if (!kq || !kq.ok) { showMsg(kq && kq.thongBao ? kq.thongBao : 'Có lỗi xảy ra.', 'err'); return; }
+    if (kq.dangCapNhat) { showMsg((kq.ten ? 'Học sinh ' + kq.ten + ': ' : '') + kq.thongBao, 'info'); return; }
+    hienPhieu(kq.phieu);
+  }
+
+  function hienPhieu(p) {
+    $('tenTruong').textContent = String(p.truong || '').toUpperCase();
+    var root = $('ketQua'); root.textContent = ''; root.className = '';
+    var card = el('div', 'card');
+    card.appendChild(el('h2', null, 'PHIẾU THÔNG BÁO KẾT QUẢ HỌC TẬP'));
+    card.lastChild.style.cssText = 'margin:0 0 4px;font-size:17px;text-align:center';
+    var sub = el('div', 'hint', 'Kì đánh giá: ' + p.ky + ' – Năm học ' + p.namHoc);
+    sub.style.textAlign = 'center'; card.appendChild(sub);
+
+    var info = el('div', 'row'); info.style.marginTop = '12px';
+    [['Học sinh: ', p.ten], ['Lớp: ', p.lop], ['Mã HS: ', p.ma], ['Học lực dự kiến: ', p.hocLuc]].forEach(function (x) {
+      var s = el('span'); s.appendChild(el('b', null, x[0])); s.appendChild(document.createTextNode(x[1])); info.appendChild(s);
+    });
+    card.appendChild(info);
+    var dem = el('div', 'hint', 'Số môn điểm số đạt từ ' + p.demMon.nguongTot + ': ' + p.demMon.tot + ' môn | từ ' + p.demMon.nguongKha + ': ' + p.demMon.kha + ' môn | từ ' + p.demMon.nguongDat + ': ' + p.demMon.dat + ' môn (trên tổng 8 môn)');
+    dem.style.marginTop = '6px'; card.appendChild(dem);
+
+    var wrap = el('div', 'scroll'); var t = el('table', 'tbl');
+    var th = el('tr'); ['Môn học', 'Điểm giữa kì', 'ĐTB lớp', 'Chênh lệch', 'Nhận xét'].forEach(function (h) { th.appendChild(el('th', null, h)); });
+    t.appendChild(th);
+    p.monDiem.forEach(function (m) {
+      var r = el('tr'); r.appendChild(el('td', null, m.ten));
+      r.appendChild(el('td', m.duoiNguong ? 'low' : null, m.diem));
+      r.appendChild(el('td', null, m.tbLop));
+      r.appendChild(el('td', m.chenhAm ? 'neg' : null, m.chenh));
+      r.appendChild(el('td', (m.nhanXet === 'Cần cố gắng' || m.nhanXet === 'Báo động') ? 'neg' : null, m.nhanXet));
+      t.appendChild(r);
+    });
+    p.monNhanXet.forEach(function (m) {
+      var r = el('tr', 'nx'); r.appendChild(el('td', null, m.ten));
+      r.appendChild(el('td', m.ketQua === 'Chưa đạt' ? 'low' : null, m.ketQua));
+      r.appendChild(el('td', null, '–')); r.appendChild(el('td', null, '–'));
+      r.appendChild(el('td', m.nhanXet === 'Cần cố gắng' ? 'neg' : null, m.nhanXet));
+      t.appendChild(r);
+    });
+    wrap.appendChild(t); card.appendChild(wrap);
+
+    var cls = 'b-tt';
+    if (p.mucCanhBao.indexOf('ĐỎ') === 0) cls = 'b-do';
+    else if (p.mucCanhBao.indexOf('VÀNG') === 0) cls = 'b-vang';
+    else if (p.mucCanhBao.indexOf('XANH') === 0) cls = 'b-xanh';
+    card.appendChild(el('span', 'badge ' + cls, 'MỨC CẢNH BÁO: ' + p.mucCanhBao));
+    var chiTiet = el('div', 'row');
+    var a = el('span'); a.appendChild(el('b', null, 'Số môn điểm dưới ' + p.nguongCanCoGang + ': ')); a.appendChild(document.createTextNode(String(p.soMonDuoi))); chiTiet.appendChild(a);
+    if (p.monThapNhat) { var b = el('span'); b.appendChild(el('b', null, 'Môn cần quan tâm nhất: ')); b.appendChild(document.createTextNode(p.monThapNhat)); chiTiet.appendChild(b); }
+    var c = el('span'); c.appendChild(el('b', null, 'Môn nhận xét “Chưa đạt”: ')); c.appendChild(document.createTextNode(String(p.soCD))); chiTiet.appendChild(c);
+    card.appendChild(chiTiet);
+
+    var loi = el('div', 'box'); loi.appendChild(el('b', null, 'Lời nhắn của nhà trường')); loi.appendChild(el('div', null, p.loiNhan));
+    loi.lastChild.style.marginTop = '6px'; card.appendChild(loi);
+    if (p.goiY && (p.goiY.nhom.length || p.goiY.nhanXet || p.goiY.duyTri.length)) {
+      var gy = el('div', 'box'); gy.appendChild(el('b', null, 'Gợi ý hỗ trợ tại nhà'));
+      function nhomGoiY(tieuDe, dong) {
+        var t = el('div', 'gytit', tieuDe); gy.appendChild(t);
+        var ul = el('ul', 'gyul');
+        dong.forEach(function (d) { ul.appendChild(el('li', null, d)); });
+        gy.appendChild(ul);
+      }
+      p.goiY.nhom.forEach(function (g) { nhomGoiY(g.ten + ' (' + g.diem + ' điểm)', g.dong); });
+      if (p.goiY.nhanXet) nhomGoiY('Môn nhận xét chưa đạt: ' + p.goiY.nhanXet.ten, p.goiY.nhanXet.dong);
+      if (p.goiY.chung.length) nhomGoiY('Chung', p.goiY.chung);
+      if (p.goiY.duyTri.length) nhomGoiY('Duy trì kết quả', p.goiY.duyTri);
+      card.appendChild(gy);
+    }
+    if (p.ghiChuGV) { var g = el('div', 'box'); g.appendChild(el('b', null, 'Nhận xét của GVCN')); g.appendChild(el('div', null, p.ghiChuGV)); g.lastChild.style.marginTop = '6px'; card.appendChild(g); }
+    if (p.lienHe) { var l = el('div', 'hint', 'Liên hệ: ' + p.lienHe); l.style.marginTop = '10px'; card.appendChild(l); }
+
+    var act = el('div', 'actions noprint');
+    var bin = el('button', 'btn2', 'In / Lưu PDF'); bin.type = 'button'; bin.addEventListener('click', function () { window.print(); });
+    var bmoi = el('button', 'btn2', 'Tra cứu học sinh khác'); bmoi.type = 'button';
+    bmoi.addEventListener('click', function () {
+      root.className = 'hidden'; root.textContent = ''; $('formCard').style.display = '';
+      $('ma').value = ''; $('pin').value = ''; $('tenTruong').textContent = 'TRƯỜNG THCS XUÂN HÒA'; window.scrollTo(0, 0);
+    });
+    act.appendChild(bin); act.appendChild(bmoi); card.appendChild(act);
+    root.appendChild(card);
+    $('formCard').style.display = 'none';
+    $('pin').value = '';
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>
